@@ -5,6 +5,10 @@ import {
 	AnuncioProducto,
 	calcularDuracion,
 } from './plantillas/AnuncioProducto';
+import {
+	calcularDuracionVideoConCTA,
+	VideoConCTA,
+} from './plantillas/VideoConCTA';
 import {tamanos, videos} from './videos';
 
 // Arma una composición por video, agrupadas por marca en el editor (npm run dev).
@@ -15,18 +19,31 @@ export const Root: React.FC = () => {
 				<Folder key={idMarca} name={idMarca}>
 					{videos
 						.filter((v) => v.props.marca === idMarca)
-						.map((v) => (
-							<Composition
-								key={v.id}
-								id={v.id}
-								component={AnuncioProducto}
-								calculateMetadata={calcularDuracion}
-								durationInFrames={300}
-								fps={30}
-								{...tamanos[v.formato]}
-								defaultProps={v.props}
-							/>
-						))}
+						.map((v) =>
+							v.plantilla === 'VideoConCTA' ? (
+								<Composition
+									key={v.id}
+									id={v.id}
+									component={VideoConCTA}
+									calculateMetadata={calcularDuracionVideoConCTA}
+									durationInFrames={300}
+									fps={30}
+									{...tamanos[v.formato]}
+									defaultProps={v.props}
+								/>
+							) : (
+								<Composition
+									key={v.id}
+									id={v.id}
+									component={AnuncioProducto}
+									calculateMetadata={calcularDuracion}
+									durationInFrames={300}
+									fps={30}
+									{...tamanos[v.formato]}
+									defaultProps={v.props}
+								/>
+							),
+						)}
 				</Folder>
 			))}
 		</>
