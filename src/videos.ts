@@ -1,5 +1,6 @@
 import type {PropsAnuncioProducto} from './plantillas/AnuncioProducto';
 import type {PropsVideoConCTA} from './plantillas/VideoConCTA';
+import type {PropsAnunciaPreguntas} from './plantillas/AnunciaPreguntas';
 
 // Cada entrada es un video. Para hacer uno nuevo: copia una entrada, cambia el
 // id (será el nombre del MP4), la marca, el formato y los textos.
@@ -29,7 +30,73 @@ export type Video =
 			plantilla: 'VideoConCTA';
 			formato: Formato;
 			props: PropsVideoConCTA;
+	  }
+	| {
+			id: string;
+			plantilla: 'AnunciaPreguntas';
+			formato: Formato;
+			props: PropsAnunciaPreguntas;
 	  };
+
+// Cuerpo común de los anuncios de taxi "Te lo decimos claro". Textos tomados de
+// yango-prodrivers.com. Dato de viajes: Supabase (growth.driver_daily), parques
+// taxi, semanas del 2 al 29-nov-2026, mediana de conductores con 5+ días
+// activos en la semana: 51 viajes (Cali 52, Barranquilla 50, Medellín 48).
+const cuerpoTaxi: Omit<PropsAnunciaPreguntas, 'gancho'> = {
+	marca: 'prodrivers',
+	problema: {
+		texto: 'Todos te prometen millones…',
+		letrero: 'GANA HASTA',
+		preguntas: ['¿Cuándo te pagan?', '¿Qué necesitas?', '¿Si te pasa algo?'],
+	},
+	giro: 'Aquí te lo decimos claro',
+	respuestas: [
+		{
+			icono: 'calendario',
+			pregunta: '¿Cuándo te pagan?',
+			respuesta: 'Cada lunes, automático a tu cuenta',
+			nota: 'Pago automático desde $25.000 de saldo.',
+		},
+		{
+			icono: 'documento',
+			pregunta: '¿Qué necesitas?',
+			respuesta: 'Carro o moto modelo 2008 en adelante',
+			lista: [
+				'Licencia de conducción original',
+				'Tarjeta de propiedad original',
+				'Celular con WhatsApp',
+			],
+		},
+		{
+			icono: 'escudo',
+			pregunta: '¿Si te pasa algo?',
+			respuesta: 'Póliza de accidentes con Colmena Seguros, pagada por Pro Drivers',
+			nota: 'Aplican términos y condiciones.',
+		},
+		{
+			icono: 'chat',
+			pregunta: '¿Quién te responde?',
+			respuesta: 'Nosotros, por WhatsApp',
+			nota: 'Y en nuestras oficinas de Cali y Bogotá, de lunes a viernes.',
+		},
+		{
+			icono: 'grafica',
+			pregunta: '¿Cuánto se mueve?',
+			respuesta: '',
+			numero: {antes: '~', valor: 50, despues: 'viajes por semana'},
+			nota: 'Lo que hacen nuestros conductores que manejan 5 días o más. Mediana, noviembre de 2026.',
+		},
+	],
+	cta: {
+		titulo: 'Regístrate gratis',
+		web: 'yango-prodrivers.com',
+		puntos: ['Cada viaje te suma estrellas para premios', 'Tú eliges tu horario'],
+		ciudades: ['Cali', 'Barranquilla', 'Medellín', 'Bucaramanga', 'Cúcuta'],
+		pie: '¿Ya estás en otra flota? Cámbiate desde la app, sin registrarte de nuevo.',
+	},
+	logo: 'marcas/prodrivers/logo-blanco.png',
+	musica: 'marcas/prodrivers/audio/musica-preguntas.m4a',
+};
 
 export const videos: Video[] = [
 	{
@@ -147,6 +214,45 @@ export const videos: Video[] = [
 			},
 			logoCierre: 'marcas/prodrivers/logo-blanco.png',
 			sonidoCierre: 'marcas/prodrivers/audio/cierre-cta.m4a',
+		},
+	},
+	{
+		id: 'prodrivers-taxi-transparencia-vertical',
+		plantilla: 'AnunciaPreguntas',
+		formato: 'vertical',
+		props: {
+			...cuerpoTaxi,
+			gancho: {
+				tipo: 'texto',
+				arriba: 'Antes de preguntar cuánto ganas…',
+				remate: 'pregunta cuándo te pagan',
+			},
+		},
+	},
+	{
+		id: 'prodrivers-taxi-carro-parado-vertical',
+		plantilla: 'AnunciaPreguntas',
+		formato: 'vertical',
+		props: {
+			...cuerpoTaxi,
+			gancho: {
+				tipo: 'carro',
+				arriba: '¿Tu carro pasa la semana parqueado?',
+				remate: 'Ponlo a rodar',
+			},
+		},
+	},
+	{
+		id: 'prodrivers-taxi-seguridad-vertical',
+		plantilla: 'AnunciaPreguntas',
+		formato: 'vertical',
+		props: {
+			...cuerpoTaxi,
+			gancho: {
+				tipo: 'escudo',
+				arriba: 'Si te pasa algo en la vía,',
+				remate: '¿quién responde por ti?',
+			},
 		},
 	},
 ];
