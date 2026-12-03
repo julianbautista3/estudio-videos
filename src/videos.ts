@@ -256,6 +256,47 @@ export const videos: Video[] = [
 		},
 	},
 	{
+		id: 'prodrivers-taxi-barranquilla-diciembre-vertical',
+		plantilla: 'VideoConCTA',
+		formato: 'vertical',
+		props: {
+			marca: 'prodrivers',
+			// Pauta Meta Ads. Video original sin el tramo de "te esperamos en nuestra oficina".
+			// Puntos del CTA tomados de la landing /taxi-barranquilla/ (promo 1 % solo nuevos).
+			video: 'marcas/prodrivers/videos/taxi-barranquilla-diciembre.mp4',
+			duracionVideo: 24.3,
+			gancho: {
+				arriba: 'Conductores de Barranquilla:',
+				medio: 'llegó diciembre con',
+				remate: 'ALTA DEMANDA',
+				hasta: 3.3,
+			},
+			subtitulos: [
+				{desde: 3.34, hasta: 4.7, texto: 'para tu *carro*, tu *moto*.'},
+				{desde: 5.0, hasta: 6.2, texto: 'Escucha bien los *beneficios*'},
+				{desde: 6.2, hasta: 7.1, texto: 'que tenemos para ti:'},
+				{desde: 7.15, hasta: 8.2, texto: '*ganas* por kilómetros.'},
+				{desde: 11.9, hasta: 13.6, texto: 'Conduce con *total tranquilidad*.'},
+				{desde: 19.5, hasta: 21.2, texto: 'Toca el botón en pantalla'},
+				{desde: 21.2, hasta: 22.1, texto: 'y *regístrate hoy*'},
+				{desde: 22.1, hasta: 24.2, texto: 'para *generar más* esta temporada.'},
+			],
+			cta: {
+				pregunta: '¿Manejas en Barranquilla?',
+				titulo: 'Regístrate en 1 minuto',
+				web: 'yango-prodrivers.com/taxi-barranquilla',
+				puntos: [
+					'Registro 100 % gratis',
+					'Pagos cada lunes',
+					'1 % de comisión tus primeros 14 días*',
+				],
+				pie: '*Promoción para conductores nuevos en carro y moto',
+			},
+			logoCierre: 'marcas/prodrivers/logo-blanco.png',
+			sonidoCierre: 'marcas/prodrivers/audio/cierre-cta.m4a',
+		},
+	},
+	{
 		id: 'prodrivers-taxi-transparencia-vertical',
 		plantilla: 'AnunciaPreguntas',
 		formato: 'vertical',
