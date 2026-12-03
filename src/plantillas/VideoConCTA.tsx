@@ -347,8 +347,10 @@ const Cierre: React.FC<{
 						backgroundColor: '#ffffff',
 						color: marca.colores.primario,
 						fontWeight: 900,
-						fontSize: 58 * u,
-						padding: `${34 * u}px ${54 * u}px`,
+						// Webs largas (con ruta) bajan de tamaño para quedar en una línea.
+						fontSize: (cta.web.length > 22 ? 46 : 58) * u,
+						whiteSpace: 'nowrap',
+						padding: `${34 * u}px ${(cta.web.length > 22 ? 44 : 54) * u}px`,
 						borderRadius: 999,
 						boxShadow: `0 ${18 * u}px ${50 * u}px rgba(0,0,0,0.35)`,
 						transform: `scale(${boton * pulso})`,

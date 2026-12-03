@@ -217,6 +217,45 @@ export const videos: Video[] = [
 		},
 	},
 	{
+		id: 'prodrivers-cargo-bogota-vertical',
+		plantilla: 'VideoConCTA',
+		formato: 'vertical',
+		props: {
+			marca: 'prodrivers',
+			// Video original sin el tramo de "te esperamos en nuestra oficina".
+			video: 'marcas/prodrivers/videos/carga-bogota.mp4',
+			duracionVideo: 23.9,
+			gancho: {
+				arriba: '¿Tienes van, furgón',
+				medio: 'o pick up en Bogotá?',
+				remate: 'ESTE ES TU MOMENTO',
+				hasta: 3.3,
+			},
+			subtitulos: [
+				{desde: 3.34, hasta: 4.1, texto: 'para unirte'},
+				{desde: 4.1, hasta: 5.4, texto: 'a *ProDrivers* y *Yango*'},
+				{desde: 5.4, hasta: 6.2, texto: 'y empezar a generar'},
+				{desde: 6.2, hasta: 7.3, texto: '*ingresos* con tu ruta.'},
+				{desde: 7.4, hasta: 8.2, texto: 'Escucha bien'},
+				{desde: 8.2, hasta: 9.6, texto: 'los *beneficios* para ti.'},
+				{desde: 21.6, hasta: 23.8, texto: 'Siempre *a cargo* de tus ingresos.'},
+			],
+			cta: {
+				pregunta: '¿Listo para trabajar con tu vehículo de carga?',
+				titulo: 'Regístrate fácil y rápido',
+				web: 'yango-prodrivers.com/carga',
+				puntos: [
+					'Póliza de accidentes al cumplir tus entregas',
+					'Pagos puntuales cada semana',
+					'Soporte personalizado',
+				],
+				pie: 'Te registras desde tu celular en minutos',
+			},
+			logoCierre: 'marcas/prodrivers/logo-blanco.png',
+			sonidoCierre: 'marcas/prodrivers/audio/cierre-cta.m4a',
+		},
+	},
+	{
 		id: 'prodrivers-taxi-transparencia-vertical',
 		plantilla: 'AnunciaPreguntas',
 		formato: 'vertical',
