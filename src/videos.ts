@@ -297,6 +297,50 @@ export const videos: Video[] = [
 		},
 	},
 	{
+		id: 'prodrivers-taxi-cali-diciembre-vertical',
+		plantilla: 'VideoConCTA',
+		formato: 'vertical',
+		props: {
+			marca: 'prodrivers',
+			// Pauta Meta Ads. Video original sin el tramo de la oficina ni "tarifas mínimas garantizadas"
+			// (el rótulo de ese tramo se tapó con "EN DICIEMBRE").
+			// Puntos del CTA tomados de la landing /taxi-cali/ (promo 1 % solo nuevos).
+			video: 'marcas/prodrivers/videos/taxi-cali-diciembre.mp4',
+			duracionVideo: 25.9,
+			gancho: {
+				arriba: 'Conductores de Cali:',
+				medio: 'este diciembre tu carro o moto',
+				remate: 'PUEDE DARTE MÁS',
+				hasta: 3.7,
+			},
+			subtitulos: [
+				{desde: 3.72, hasta: 4.6, texto: 'La *sucursal del cielo*'},
+				{desde: 4.6, hasta: 5.5, texto: 'está en pleno *movimiento*'},
+				{desde: 5.5, hasta: 6.5, texto: 'y esta es la oportunidad'},
+				{desde: 6.5, hasta: 7.3, texto: 'para *ganar todos los días*'},
+				{desde: 7.3, hasta: 8.3, texto: 'con *respaldo real*.'},
+				{desde: 8.44, hasta: 9.6, texto: 'Con *ProDrivers* y *Yango*,'},
+				{desde: 9.6, hasta: 10.6, texto: 'cada viaje cuenta.'},
+				{desde: 21.1, hasta: 22.8, texto: 'Toca el botón en pantalla'},
+				{desde: 22.8, hasta: 23.7, texto: 'y *regístrate hoy*'},
+				{desde: 23.7, hasta: 25.7, texto: 'para *generar más* esta temporada.'},
+			],
+			cta: {
+				pregunta: '¿Manejas en Cali?',
+				titulo: 'Regístrate en 1 minuto',
+				web: 'yango-prodrivers.com/taxi-cali',
+				puntos: [
+					'Registro 100 % gratis',
+					'Pagos cada lunes',
+					'1 % de comisión tus primeros 14 días*',
+				],
+				pie: '*Promoción para conductores nuevos en carro y moto',
+			},
+			logoCierre: 'marcas/prodrivers/logo-blanco.png',
+			sonidoCierre: 'marcas/prodrivers/audio/cierre-cta.m4a',
+		},
+	},
+	{
 		id: 'prodrivers-taxi-transparencia-vertical',
 		plantilla: 'AnunciaPreguntas',
 		formato: 'vertical',
